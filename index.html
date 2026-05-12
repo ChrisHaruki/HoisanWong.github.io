@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家族樹（振運支系）</title>
+<style>
+body {
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:#fafafa;
+  margin:0;
+  padding:1rem;
+  color:#333;
+}
+h2 {
+  text-align:center;
+  margin-bottom:1rem;
+  font-size:1.2rem;
+}
+
+/* Tree layout */
+.tree-wrapper {
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.tree {
+  display:inline-flex;
+  justify-content:center;
+  padding-bottom:2rem;
+  min-width:600px;
+}
+ul {
+  position:relative;
+  list-style:none;
+  padding-top:20px;
+  margin:0;
+  text-align:center;
+  transition:all .3s;
+}
+ul::before{
+  content:'';position:absolute;top:0;left:50%;
+  height:20px;border-left:2px solid #ccc;
+}
+li {
+  display:inline-block;
+  position:relative;
+  padding:20px 8px 0 8px;
+  vertical-align:top;
+  white-space:nowrap;
+}
+li::before, li::after{
+  content:'';position:absolute;top:0;
+  border-top:2px solid #ccc;width:50%;height:20px;
+}
+li::before{right:50%;border-right:2px solid #ccc;}
+li::after{left:50%;border-left:2px solid #ccc;}
+li:only-child::before,li:only-child::after{display:none;}
+li:only-child{padding-top:0;}
+
+/* Node box */
+li div{
+  display:inline-block;
+  background:#fff;
+  border:2px solid #b39ddb;
+  border-radius:6px;
+  padding:6px 10px;
+  font-size:0.95rem;
+  cursor:pointer;
+  transition:.3s;
+}
+li div:hover{background:#e9e3f8;}
+
+/* Female nodes */
+.female{border-color:#f48fb1;}
+.female:hover{background:#f8bbd0;}
+
+/* HK inline note */
+.small-note{
+  font-size:0.8em;
+  color:#777;
+  font-style:italic;
+}
+
+/* Generation color */
+.g1 div{background:#ede7f6;}
+.g2 div{background:#e0f7fa;}
+.g3 div{background:#fff9c4;}
+.g4 div{background:#fce4ec;}
+.g5 div{background:#e8f5e9;}
+.g6 div{background:#f3e5f5;}
+.g7 div{background:#e3f2fd;}
+
+/* Collapsed branches */
+ul.collapsed{display:none;}
+
+/* Responsive */
+@media (max-width:768px){
+  h2{font-size:1rem;}
+  li div{font-size:0.9rem;padding:4px 8px;}
+  li{padding:15px 4px 0 4px;}
+  .tree{min-width:500px;}
+}
+@media (max-width:480px){
+  li div{font-size:0.85rem;padding:4px 6px;}
+  .tree{min-width:450px;}
+}
+</style>
+</head>
+<body>
+
+<h2>家族樹（振運支系）</h2>
+
+<div class="tree-wrapper">
+  <div class="tree">
+    <ul class="g1">
+      <li>
+        <div onclick="toggle(this)">振運（29世，生於清道光年間）</div>
+        <ul class="g2">
+          <!-- 清瑞 -->
+          <li>
+            <div onclick="toggle(this)">清瑞</div>
+            <ul class="g3">
+              <li>
+                <div onclick="toggle(this)">應耀</div>
+                <ul class="g4">
+                  <li>
+                    <div onclick="toggle(this)">銳民 (1931–2007)</div>
+                    <ul class="g5">
+                      <!-- 紹贊 -->
+                      <li>
+                        <div onclick="toggle(this)">紹贊 (1953)</div>
+                        <ul class="g6">
+                          <li><div>俊明 (1999)</div></li>
+                        </ul>
+                      </li>
+
+                      <!-- 給贊 -->
+                      <li>
+                        <div onclick="toggle(this)">給贊 (1966)</div>
+                        <ul class="g6">
+                          <li>
+                            <div onclick="toggle(this)">俊杰 (1993) <span class="small-note">（居港）</span></div>
+                            <ul class="g7">
+                              <li><div>懷瑾 (2021) <span class="small-note">（居港）</span></div></li>
+                              <li><div class="female">懷懿 (2022) <span class="small-note">（居港）</span></div></li>
+                            </ul>
+                          </li>
+                          <li><div class="female">秀雯 (1997)</div></li>
+                        </ul>
+                      </li>
+
+                      <!-- 素纏 -->
+                      <li>
+                        <div onclick="toggle(this)" class="female">素纏 (1957)</div>
+                        <ul class="g6">
+                          <li>
+                            <div onclick="toggle(this)">紅亮 (1980)</div>
+                            <ul class="g7">
+                              <li><div>博誠 (2011)</div></li>
+                              <li><div class="female">沛凌 (2020)</div></li>
+                            </ul>
+                          </li>
+                          <li>
+                            <div onclick="toggle(this)" class="female">玉霞 (1975)</div>
+                            <ul class="g7">
+                              <li><div>杰峰 (1999)</div></li>
+                            </ul>
+                          </li>
+                          <li><div class="female">玉環 (1978)</div></li>
+                        </ul>
+                      </li>
+
+                      <!-- 寶纏 -->
+                      <li>
+                        <div onclick="toggle(this)" class="female">寶纏 (1969)</div>
+                        <ul class="g6">
+                          <li>
+                            <div onclick="toggle(this)" class="female">丹鳳 (1993)</div>
+                            <ul class="g7">
+                              <li><div>敬智 (2014)</div></li>
+                              <li><div>一諾 (2023)</div></li>
+                            </ul>
+                          </li>
+                          <li>
+                            <div onclick="toggle(this)" class="female">丹瑩 (1999)</div>
+                            <ul class="g7">
+                              <li><div class="female">昕玥 (2025)</div></li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <!-- 求仕 -->
+              <li>
+                <div onclick="toggle(this)">求仕</div>
+                <ul class="g4">
+                  <li>
+                    <div onclick="toggle(this)">宏煦 (1935) <span class="small-note">（居港）</span></div>
+                    <ul class="g5">
+                      <li>
+                        <div onclick="toggle(this)">達昌 (1986) <span class="small-note">（居港）</span></div>
+                        <ul class="g6">
+                          <li><div class="female">玥瑈 (2024) <span class="small-note">（居港）</span></div></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <div onclick="toggle(this)">浩權 (1989) <span class="small-note">（居港）</span></div>
+                        <ul class="g6">
+                          <li><div class="female">苡溱 (2026) <span class="small-note">（居港）</span></div></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <!-- 亞南 -->
+          <li>
+            <div onclick="toggle(this)">亞南</div>
+            <ul class="g3">
+              <li><div>國岑</div></li>
+            </ul>
+          </li>
+
+          <!-- 華瑞 -->
+          <li>
+            <div onclick="toggle(this)">華瑞</div>
+            <ul class="g3">
+              <li><div>應焯</div></li>
+              <li><div>照堂</div></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function toggle(el){
+  const next = el.nextElementSibling;
+  if(next && next.tagName.toLowerCase()==='ul'){
+    next.classList.toggle('collapsed');
+  }
+}
+</script>
+
+
+</body></html>
